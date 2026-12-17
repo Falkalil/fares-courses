@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساعد إدخال الدورات</title>
+<meta name="claude:search" content="صفحة تعريف وتحميل لإضافة متصفح كروم تعبّئ أنشطة التطوير المهني (الدورات) في نظام فارس تلقائياً. تعرض عرضاً متحركاً لطريقة العمل، وخطوات التثبيت والاستخدام مصوّرة، وزر تحميل الإضافة وقالب إكسل. تصميم عربي بشريط أزرق وخلفية بيضاء مثل صفحات المنتجات والأدلة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d12,#eef1fb);--mute:light-dark(#4a5064,#a9b0c6);--blue:#1240e0;--pale:light-dark(#eef2ff,#141a33);--line:light-dark(#d9def0,#26304f);--card:light-dark(#fff,#10152a);--ok:#0e7a4f;--okbg:light-dark(#dcf3e8,#123326);--red:#d4231b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--blue)}
+:root[data-theme=dark] a{color:#8aa4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#8aa4ff}}
+nav{background:var(--blue);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-size:17px;margin-inline-end:auto}
+nav a{color:#fff;text-decoration:none;opacity:.9;font-size:15px}
+nav a:hover{opacity:1;text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:18px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:10px;border:0;background:var(--blue);color:#fff;font:700 17px/1 inherit;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffb020;outline-offset:2px}
+.btn.alt{background:var(--pale);color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:20px;height:20px}
+.meta{font-size:14px;color:var(--mute);margin-top:10px}
+.msg{font-size:14px;margin-top:8px;min-height:1.5em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{background:var(--pale);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:14px}
+
+/* ---- demo ---- */
+.demo{background:var(--pale);border:1px solid var(--line);border-radius:16px;padding:14px}
+.win{background:#fff;color:#1b1f2a;border-radius:10px;border:1px solid #c9cfdf;overflow:hidden;position:relative;box-shadow:0 12px 30px rgba(18,40,120,.15)}
+.bar{display:flex;align-items:center;gap:6px;background:#e9ecf3;padding:7px 10px;border-bottom:1px solid #d3d8e4}
+.bar i{width:10px;height:10px;border-radius:50%;background:#c7ccd8;display:block}
+.url{flex:1;background:#fff;border-radius:6px;font-size:12px;color:#5a6075;padding:2px 10px;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app{padding:10px 12px 230px;min-height:420px;font-size:12px}
+.apphead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:2px solid #6c8ab8;padding-bottom:6px;margin-bottom:8px}
+.apphead b{font-size:14px;color:#2b4a7a}
+.obtn{border:1px solid #9aa7bf;background:linear-gradient(#fdfdfe,#e3e7ef);border-radius:3px;padding:2px 9px;font-size:11px;color:#1b1f2a;display:inline-block}
+.obtn.hl{box-shadow:0 0 0 3px #ffb020;background:#fff3d6}
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:11px;min-width:520px}
+.tbl th{background:#cfdcef;color:#23395d;font-weight:500;padding:4px;border:1px solid #b5c4dc;text-align:right}
+.tbl td{border:1px solid #d5dce8;padding:3px 4px;height:24px;white-space:nowrap}
+.tbl td.locked{color:#666;background:#f5f6f8}
+.tbl tr.new td{background:#fffbe8}
+.tbl tr.new td.f{background:#e5f6ec;transition:background .3s}
+.fab{position:absolute;bottom:12px;left:12px;background:#0b7a5a;color:#fff;border-radius:20px;padding:6px 12px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.fab.hl{box-shadow:0 0 0 4px #ffb020}
+.pan{position:absolute;bottom:50px;left:12px;width:min(270px,62%);background:#fff;border:1px solid #cfd8d4;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.22);padding:9px;font-size:11px;display:none}
+.pan.on{display:block}
+.pan h4{margin:0 0 6px;color:#0b7a5a;font-size:12px}
+.ptabs{display:flex;gap:3px;margin-bottom:6px}
+.ptabs span{flex:1;text-align:center;border:1px solid #cfd8d4;border-radius:4px;padding:2px;background:#f4f7f6}
+.ptabs span.on{background:#0b7a5a;color:#fff;border-color:#0b7a5a}
+.paste{border:1px solid #c5cfcb;border-radius:5px;min-height:62px;padding:4px;white-space:pre-wrap;font-size:10px;direction:rtl;color:#333}
+.plist div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #eee;padding:3px 0}
+.st{border-radius:8px;padding:0 6px;background:#eef1f0;color:#555;font-size:10px;white-space:nowrap}
+.st.done{background:#dff3ea;color:#0b7a5a}
+.pbtns{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.pbtns span{background:#0b7a5a;color:#fff;border-radius:4px;padding:2px 7px}
+.pbtns span.g{background:#e8eeec;color:#222}
+.pbtns span.hl{box-shadow:0 0 0 3px #ffb020}
+.ptoast{margin-top:6px;background:#dff3ea;border-radius:4px;padding:4px;display:none}
+.ptoast.on{display:block}
+.cap{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.cap p{flex:1 1 220px;margin:0;font-weight:500;font-size:16px;min-height:3.2em}
+.ctl{display:flex;gap:6px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.ctl svg{width:18px;height:18px}
+.dots{display:flex;gap:5px;width:100%}
+.dots button{flex:1;height:6px;border:0;border-radius:3px;background:var(--line);cursor:pointer;padding:0}
+.dots button.on{background:var(--blue)}
+.note{font-size:13px;color:var(--mute)}
+
+/* ---- steps ---- */
+.alt-bg{background:var(--pale)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.num{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.shot{background:#f3f5fa;color:#1b1f2a;border:1px solid #d6dbe8;border-radius:10px;padding:10px;font-size:12px;min-height:150px;display:flex;flex-direction:column;gap:7px;direction:rtl}
+.shot .row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #dde2ee;border-radius:7px;padding:6px 8px}
+.kbd{direction:ltr;font-family:Consolas,monospace;background:#fff;border:1px solid #cdd3e3;border-radius:6px;padding:6px 8px;font-size:13px;text-align:left}
+.tog{width:34px;height:18px;border-radius:9px;background:#1a73e8;position:relative;flex:none}
+.tog:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.cbtn{border:1px solid #1a73e8;color:#1a73e8;border-radius:5px;padding:3px 8px;background:#fff;white-space:nowrap}
+.hl2{box-shadow:0 0 0 3px #ffb020}
+.folder{display:flex;align-items:center;gap:8px}
+.folder svg{width:26px;height:22px;flex:none}
+.extcard{background:#fff;border:1px solid #dde2ee;border-radius:8px;padding:8px;display:flex;gap:8px;align-items:center}
+.extcard .ic{width:30px;height:30px;border-radius:7px;background:#0b7a5a;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.mini-fab{align-self:flex-start;background:#0b7a5a;color:#fff;border-radius:16px;padding:4px 10px}
+
+/* ---- columns ---- */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:18px 0}
+.col{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.col b{display:block}
+.col span{font-size:14px;color:var(--mute)}
+.col i{font-style:normal;color:var(--blue);font-weight:700;margin-inline-end:6px}
+.ex{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.ex table{border-collapse:collapse;min-width:760px;width:100%;font-size:14px}
+.ex th,.ex td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right;white-space:nowrap}
+.ex th{background:var(--pale);font-weight:500}
+
+/* ---- faq ---- */
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 28px;margin-top:18px}
+.faq div{border-top:2px solid var(--blue);padding-top:10px}
+.faq p{color:var(--mute);font-size:15px;margin:0}
+footer{background:var(--blue);color:#fff;font-size:14px}
+footer p{margin:0 0 .4em;max-width:none}
+.credit{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.3);margin-top:16px;padding-top:16px}
+.credit b{font-size:17px}
+.social{display:flex;gap:10px}
+.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none}
+.social a svg{width:24px;height:24px}
+.social .wa{background:#25d366}.social .tg{background:#229ed9}
+.social a:hover{filter:brightness(1.1)}
+.social a[aria-disabled=true]{cursor:default}
+.ok{color:var(--ok)}.err{color:var(--red)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>مساعد إدخال الدورات</b><a href="#demo">العرض</a><a href="#install">التثبيت</a><a href="#use">الاستخدام</a><a href="#excel">قالب إكسل</a><a href="#faq">أسئلة</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>أدخل دوراتك في فارس بضغطة واحدة</h1>
+    <p class="lead">إضافة مجانية لمتصفح كروم تعبّئ أنشطة التطوير المهني في صفحة "التطوير المهني للمعلمين" بدلاً منك: تلصق دوراتك من إكسل، وتضغط زراً واحداً، فتضيف الأداة الصفوف وتعبّئها واحداً تلو الآخر.</p>
+    <div class="chips"><span>لصق مباشر من إكسل</span><span>تواريخ هجرية بأي صيغة</span><span>لا تحفظ بدون مراجعتك</span><span>بياناتك تبقى في جهازك</span></div>
+    <button class="btn" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>تحميل الإضافة</button>
+    <div class="meta">الإصدار 1.0 · يعمل على كروم وإيدج · ملف مضغوط fares-courses.zip</div>
+    <div class="msg" id="dlmsg" role="status"></div>
+  </div>
+
+  <div class="demo" id="demo" aria-label="عرض متحرك لطريقة عمل الأداة">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><div class="url" style="direction:rtl;text-align:right">نظام فارس ‹ التطوير المهني للمعلمين</div></div>
+      <div class="app">
+        <div class="apphead"><b>التطوير المهني للمعلمين</b><span><span class="obtn">ارسال للموافقة</span> <span class="obtn" id="dSave">حفظ</span> <span class="obtn">رجوع</span></span></div>
+        <div style="margin-bottom:6px"><span class="obtn" id="dAdd">اضافة</span></div>
+        <div class="tbl"><table><thead><tr><th>أسم نشاط التطوير المهني</th><th>الجهة</th><th>تاريخ البداية</th><th>تاريخ النهاية</th><th>منفذ/مستفيد</th><th>نوع النشاط</th><th>نوع المدة</th><th>المدة</th></tr></thead><tbody id="dRows"></tbody></table></div>
+        <div class="pan" id="dPan">
+          <h4>📚 مساعد إدخال الدورات</h4>
+          <div class="ptabs"><span id="tL">الدورات</span><span>إضافة دورة</span><span id="tP">لصق من إكسل</span></div>
+          <div id="dPaste" class="paste"></div>
+          <div id="dList" class="plist"></div>
+          <div class="pbtns" id="dBtns"><span id="dRun">▶ إدخال الكل تلقائياً</span><span class="g">تعبئة التالية فقط</span></div>
+          <div class="ptoast" id="dToast"></div>
+        </div>
+        <div class="fab" id="dFab">📚 إدخال الدورات</div>
+      </div>
+    </div>
+    <div class="cap">
+      <p id="dCap" aria-live="polite"></p>
+      <div class="ctl">
+        <button id="dPrev" aria-label="الخطوة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button id="dPlay" aria-label="تشغيل أو إيقاف"></button>
+        <button id="dNext" aria-label="الخطوة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 6-6 6 6 6"/></svg></button>
+      </div>
+      <div class="dots" id="dDots"></div>
+    </div>
+    <div class="note">عرض توضيحي ببيانات مثال، والشكل مبسّط عن صفحة فارس الحقيقية.</div>
+  </div>
+</div></header>
+
+<section class="band alt-bg" id="install"><div class="wrap">
+  <h2>التثبيت: ثلاث خطوات مرة واحدة فقط</h2>
+  <p>الإضافة غير منشورة في متجر كروم، لذلك تُثبَّت يدوياً من المجلد. تأخذ دقيقة واحدة.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>حمّل الملف وفك ضغطه</h3>
+      <div class="shot">
+        <div class="row folder"><svg viewBox="0 0 26 22"><path d="M1 4a2 2 0 0 1 2-2h7l2 3h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#f2b84b"/><path d="M1 8h24v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#f7cd6b"/></svg><span>fares-courses.zip</span><span class="cbtn hl2">استخراج الكل</span></div>
+        <div class="row folder"><svg viewBox="0 0 26 22"><path d="M1 4a2 2 0 0 1 2-2h7l2 3h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#f2b84b"/><path d="M1 8h24v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#f7cd6b"/></svg><span>المستندات ‹ fares-courses</span><span>✔</span></div>
+      </div>
+      <p>اضغط "تحميل الإضافة" أعلى الصفحة، ثم بزر الفأرة الأيمن على الملف اختر "استخراج الكل". ضع المجلد في مكان ثابت مثل المستندات ولا تحذفه، فكروم يشغّل الإضافة منه.</p></div>
+
+    <div class="step"><div class="num">2</div><h3>افتح صفحة الإضافات وفعّل وضع المطوّر</h3>
+      <div class="shot">
+        <div class="kbd">chrome://extensions</div>
+        <div class="row"><span>الإضافات</span><span style="display:flex;gap:6px;align-items:center" class="hl2">وضع المطوّر <span class="tog"></span></span></div>
+      </div>
+      <p>اكتب <code>chrome://extensions</code> في شريط العنوان واضغط Enter، ثم شغّل مفتاح "وضع المطوّر" أعلى الصفحة.</p></div>
+
+    <div class="step"><div class="num">3</div><h3>حمّل المجلد</h3>
+      <div class="shot">
+        <div class="row" style="justify-content:flex-start;gap:6px"><span class="cbtn hl2">تحميل إضافة غير مضغوطة</span><span class="cbtn">حزم الإضافة</span></div>
+        <div class="extcard"><div class="ic">د</div><div><b>مساعد إدخال الدورات - فارس</b><br><span style="color:#666">1.0.0</span></div></div>
+      </div>
+      <p>اضغط "تحميل إضافة غير مضغوطة" (Load unpacked) واختر مجلد <b>fares-courses</b>. ستظهر بطاقة الإضافة، وانتهى التثبيت.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="use"><div class="wrap">
+  <h2>الاستخدام: من إكسل إلى فارس</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>افتح صفحة الدورات</h3>
+      <div class="shot"><div class="row"><b style="color:#2b4a7a">التطوير المهني للمعلمين</b><span class="obtn">اضافة</span></div><div class="mini-fab hl2">📚 إدخال الدورات</div></div>
+      <p>ادخل فارس ثم "التطوير المهني للمعلمين". يظهر زر أخضر أسفل يسار الصفحة، اضغطه لفتح نافذة الأداة.</p></div>
+    <div class="step"><div class="num">2</div><h3>الصق دوراتك</h3>
+      <div class="shot"><div class="ptabs"><span>الدورات</span><span>إضافة دورة</span><span class="on">لصق من إكسل</span></div><div class="paste" style="background:#fff">مهارات التدريس	جدة	5/3/1446	7/3/1446	مستفيد	مباشر	أيام	3
+التعلم الرقمي	وزارة التعليم	10/4/1446	10/4/1446	منفذ	الكتروني	ساعات	12</div></div>
+      <p>انسخ الصفوف من إكسل والصقها في تبويب "لصق من إكسل" ثم "استيراد". أو أضف دورة دورة من تبويب "إضافة دورة".</p></div>
+    <div class="step"><div class="num">3</div><h3>اضغط إدخال الكل</h3>
+      <div class="shot"><div class="plist" style="background:#fff;border-radius:7px;padding:4px 8px"><div><span>مهارات التدريس</span><span class="st done">تم</span></div><div><span>التعلم الرقمي</span><span class="st">بانتظار</span></div></div><div class="pbtns"><span class="hl">▶ إدخال الكل تلقائياً</span></div></div>
+      <p>تضغط الأداة "اضافة" وتعبّئ الصف وتنتظر تحديث الصفحة، ثم تنتقل للدورة التالية. اترك الصفحة حتى تنتهي.</p></div>
+    <div class="step"><div class="num">4</div><h3>راجع ثم احفظ</h3>
+      <div class="shot"><div class="row"><span>✅ تمت تعبئة جميع الدورات</span></div><div class="row" style="justify-content:flex-start;gap:6px"><span class="obtn hl">حفظ</span><span class="obtn">ارسال للموافقة</span></div></div>
+      <p>الأداة لا تحفظ ولا ترسل أبداً. راجع الصفوف ثم اضغط "حفظ" بنفسك، وبعدها "ارسال للموافقة" كالمعتاد.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt-bg" id="excel"><div class="wrap">
+  <h2>ترتيب أعمدة إكسل</h2>
+  <p>ثمانية أعمدة بهذا الترتيب. يكفي جزء من الكلمة في القوائم، والعمود الفارغ يُترك كما هو في فارس.</p>
+  <div class="cols" id="cols"></div>
+  <div class="ex"><table><thead><tr><th>اسم النشاط</th><th>الجهة</th><th>تاريخ البداية</th><th>تاريخ النهاية</th><th>منفذ/مستفيد</th><th>نوع النشاط</th><th>نوع المدة</th><th>المدة</th></tr></thead>
+  <tbody><tr><td>مهارات التدريس الفعال</td><td>وزارة التعليم</td><td>05/03/1446</td><td>07/03/1446</td><td>مستفيد</td><td>مباشر</td><td>أيام</td><td>3</td></tr>
+  <tr><td>التعلم الرقمي</td><td>جدة</td><td>1446/4/10</td><td>1446/4/10</td><td>منفذ</td><td>الكتروني</td><td>ساعات</td><td>12</td></tr></tbody></table></div>
+  <p class="note" style="margin-top:6px">صفوف مثال.</p>
+  <button class="btn alt" id="tpl">تحميل قالب إكسل (CSV)</button>
+  <div class="msg" id="tplmsg" role="status"></div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <h2>أسئلة شائعة</h2>
+  <div class="faq" id="faqs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p><b>مساعد إدخال الدورات</b> · أداة شخصية مجانية لتسهيل الإدخال، وليست تابعة لوزارة التعليم ولا لنظام فارس.</p>
+  <p>تعمل داخل متصفحك فقط، ولا ترسل بياناتك إلى أي جهة.</p>
+  <div class="credit">
+    <span>تصميم <b>فهد الشيخي</b></span>
+    <div class="social">
+      <a class="wa" id="wa" aria-label="واتساب" title="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></a>
+      <a class="tg" id="tg" aria-label="تيليجرام" title="تيليجرام"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.9-1.5c-1-.3-1.1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg></a>
+    </div>
+  </div>
+</div></footer>
+
+<script type="application/json" id="files">{"manifest.json":"{\n  \"manifest_version\": 3,\n  \"name\": \"مساعد إدخال الدورات - فارس\",\n  \"short_name\": \"دورات فارس\",\n  \"version\": \"1.0.0\",\n  \"description\": \"يعبّئ بيانات الدورات التدريبية في نظام فارس تلقائياً من قائمة تحفظها مرة واحدة أو تلصقها من إكسل.\",\n  \"permissions\": [\"storage\", \"activeTab\", \"scripting\"],\n  \"host_permissions\": [\"*://*.moe.gov.sa/*\"],\n  \"background\": { \"service_worker\": \"background.js\" },\n  \"action\": { \"default_title\": \"إظهار/إخفاء مساعد الدورات\" },\n  \"content_scripts\": [\n    {\n      \"matches\": [\"*://*.moe.gov.sa/*\"],\n      \"js\": [\"content.js\"],\n      \"all_frames\": false,\n      \"run_at\": \"document_idle\"\n    }\n  ]\n}\n","background.js":"// عند الضغط على أيقونة الإضافة: أظهر اللوحة، وإن لم تكن محمّلة في الصفحة فحمّلها.\nchrome.action.onClicked.addListener(async (tab) => {\n  if (!tab.id) return;\n  try {\n    await chrome.tabs.sendMessage(tab.id, { type: \"FC_TOGGLE\" });\n  } catch (e) {\n    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: [\"content.js\"] });\n    await chrome.tabs.sendMessage(tab.id, { type: \"FC_TOGGLE\", forceOpen: true });\n  }\n});\n","content.js":"// مساعد إدخال الدورات - نظام فارس (صفحة التطوير المهني للمعلمين)\n(() => {\n  if (window.__fcLoaded) return;\n  window.__fcLoaded = true;\n\n  const P = \"N44:\"; // بادئة معرّفات حقول جدول الأنشطة في الصفحة\n  const isTrainingPage = () => !!document.getElementById(\"addTrainingBTN\") || !!document.querySelector('[id^=\"N44:TrainingName:\"]');\n\n  // ---------- قوائم احتياطية (تُستبدل بقوائم الصفحة الحية إن وُجدت) ----------\n  const FALLBACK = {\n    Location: [\"وزارة التعليم\",\"المركز الوطني للتطوير المهني التعليمي\",\"المعهد الوطني للتطوير المهني التعليمي\",\"المركز الوطني للتعليم الالكتروني\",\"إدارة التعليم بمحافظة جدة\",\"إدارة التعليم بمنطقة مكة المكرمة\",\"إدارة التعليم بمنطقة الرياض\",\"ديوان الوزارة\",\"معهد الإدارة العامة\",\"هيئة تقويم التعليم\",\"الجامعات السعودية\",\"الجامعات العالمية المعترف بها\",\"شركة تطوير\",\"أخرى\"],\n    TrainingType: [\"التدريب - التدريب المباشر\",\"التدريب - التدريب الإلكتروني\",\"ورش العمل - ورش العمل\",\"التعلم التشاركي - الدروس التطبيقية\",\"برنامج الاستثمار الأمثل (برامج قصيرة)\",\"التعلم التشاركي - دورة بحث الدرس\",\"برنامج الاستثمار الأمثل (برامج طويلة)\",\"الملتقيات - المؤتمرات\",\"الملتقيات - اللقاءات التربوية\",\"الملتقيات - المحاضرات\",\"الملتقيات - الندوات\",\"التعلم التشاركي - الزيارات الميدانية\"],\n    TrainerType: [\"مستفيد\",\"منفذ\"],\n    DurationType: [\"أيام\",\"ساعات\"]\n  };\n  const liveOptions = (field) => {\n    const el = document.querySelector(`[id^=\"${P}${field}:\"]`);\n    if (el && el.tagName === \"SELECT\") {\n      const list = [...el.options].map(o => o.text.trim()).filter(Boolean);\n      if (list.length) return list;\n    }\n    return FALLBACK[field] || [];\n  };\n\n  // ---------- أدوات نصية ----------\n  const norm = (s) => String(s || \"\")\n    .replace(/[ً-ْـ]/g, \"\")\n    .replace(/[أإآ]/g, \"ا\").replace(/ة/g, \"ه\").replace(/ى/g, \"ي\")\n    .replace(/[٠-٩]/g, d => \"٠١٢٣٤٥٦٧٨٩\".indexOf(d))\n    .replace(/\\s+/g, \" \").trim().toLowerCase();\n\n  const ALIASES = { \"مباشر\": \"التدريب المباشر\", \"حضوري\": \"التدريب المباشر\", \"الكتروني\": \"التدريب الالكتروني\", \"عن بعد\": \"التدريب الالكتروني\", \"ورشه\": \"ورش العمل\", \"ورش\": \"ورش العمل\", \"مؤتمر\": \"المؤتمرات\", \"ندوه\": \"الندوات\", \"محاضره\": \"المحاضرات\", \"لقاء\": \"اللقاءات التربويه\", \"يوم\": \"ايام\", \"ساعه\": \"ساعات\", \"متدرب\": \"مستفيد\", \"مدرب\": \"منفذ\" };\n\n  function matchOption(options, wanted) {\n    let w = norm(wanted);\n    if (!w) return -1;\n    if (ALIASES[w]) w = norm(ALIASES[w]);\n    const texts = options.map(o => norm(typeof o === \"string\" ? o : o.text));\n    let i = texts.indexOf(w);\n    if (i >= 0) return i;\n    i = texts.findIndex(t => t && t.includes(w));\n    if (i >= 0) return i;\n    i = texts.findIndex(t => t && w.includes(t));\n    return i;\n  }\n\n  function normDate(s) {\n    const m = norm(s).match(/(\\d{1,4})\\D+(\\d{1,2})\\D+(\\d{1,4})/);\n    if (!m) return String(s || \"\").trim();\n    let [, a, b, c] = m;\n    if (a.length === 4) [a, c] = [c, a]; // yyyy/mm/dd -> dd/mm/yyyy\n    return `${a.padStart(2, \"0\")}/${b.padStart(2, \"0\")}/${c}`;\n  }\n\n  // ---------- التخزين ----------\n  const store = {\n    async get() {\n      const d = await chrome.storage.local.get([\"courses\", \"run\"]);\n      return { courses: d.courses || [], run: d.run || { active: false } };\n    },\n    set: (obj) => chrome.storage.local.set(obj)\n  };\n\n  // ---------- التعامل مع حقول الصفحة ----------\n  const $id = (id) => document.getElementById(id);\n  const sleep = (ms) => new Promise(r => setTimeout(r, ms));\n  const fire = (el, type) => el.dispatchEvent(new Event(type, { bubbles: true }));\n\n  function findEmptyRow() {\n    for (let i = 0; i \u003c 60; i++) {\n      const el = $id(`${P}TrainingName:${i}`);\n      if (el && !el.disabled && !el.readOnly && !el.value.trim()) return i;\n    }\n    return -1;\n  }\n\n  function setText(id, value) {\n    const el = $id(id);\n    if (!el) throw new Error(\"لم أجد الحقل \" + id);\n    el.focus();\n    el.value = value;\n    fire(el, \"input\"); fire(el, \"change\"); fire(el, \"blur\");\n  }\n\n  function setSelect(id, wanted, label) {\n    const el = $id(id);\n    if (!el) throw new Error(\"لم أجد الحقل \" + label);\n    const i = matchOption([...el.options], wanted);\n    if (i \u003c 0) throw new Error(`القيمة \"${wanted}\" غير موجودة في قائمة ${label}`);\n    if (el.selectedIndex === i) return false;\n    el.selectedIndex = i;\n    fire(el, \"change\");\n    return true;\n  }\n\n  // بعض القوائم (منفذ/مستفيد، نوع المدة) تحدّث جزءاً من الصفحة من الخادم: ننتظر حتى يُستبدل العنصر\n  async function setSelectAndWait(id, wanted, label) {\n    const old = $id(id);\n    const changed = setSelect(id, wanted, label);\n    if (!changed) return;\n    const t0 = Date.now();\n    while (Date.now() - t0 \u003c 10000) {\n      await sleep(150);\n      const now = $id(id);\n      if (now && now !== old) break;\n    }\n    await sleep(400);\n  }\n\n  async function fillRow(i, c) {\n    // أولاً الحقول التي تحدّث الصفحة، ثم بقية الحقول\n    if (c.role) await setSelectAndWait(`${P}TrainerType:${i}`, c.role, \"منفذ أم مستفيد\");\n    if (c.durType) await setSelectAndWait(`${P}DurationType:${i}`, c.durType, \"نوع المدة\");\n    setText(`${P}TrainingName:${i}`, c.name);\n    if (c.loc) setSelect(`${P}Location:${i}`, c.loc, \"الجهة\");\n    setText(`${P}TrainingStartDate:${i}`, normDate(c.start));\n    setText(`${P}TrainingEndDate:${i}`, normDate(c.end || c.start));\n    if (c.type) setSelect(`${P}TrainingType:${i}`, c.type, \"نوع النشاط\");\n    if (c.dur) setSelect(`${P}Duration:${i}`, String(c.dur), \"مدة النشاط\");\n    await sleep(200);\n    // تحقق نهائي\n    const nm = $id(`${P}TrainingName:${i}`);\n    if (!nm || nm.value.trim() !== c.name.trim()) throw new Error(\"لم يُحفظ اسم النشاط في الصف، حاول مرة أخرى\");\n  }\n\n  function clickAdd() {\n    const b = $id(\"addTrainingBTN\") || $id(\"addTrainingBTN_uixr\");\n    if (!b) throw new Error(\"لم أجد زر (اضافة) في الصفحة\");\n    b.click();\n  }\n\n  // ---------- محرك التشغيل (يستمر بعد إعادة تحميل الصفحة) ----------\n  let busy = false;\n  async function process() {\n    if (busy) return;\n    busy = true;\n    try {\n      const { courses, run } = await store.get();\n      if (!run.active) return;\n      const idx = courses.findIndex(c => c.status !== \"done\");\n      if (idx \u003c 0) {\n        await store.set({ run: { active: false } });\n        toast(\"✅ تم إدخال جميع الدورات. راجعها ثم اضغط (حفظ) في الصفحة.\", \"ok\");\n        return render();\n      }\n      let row = findEmptyRow();\n      if (row \u003c 0) {\n        if (run.justAdded) {\n          await store.set({ run: { active: false } });\n          toast(\"لم يظهر صف فارغ بعد الضغط على (اضافة). اضغط اضافة يدوياً ثم (تعبئة التالية).\", \"err\");\n          return render();\n        }\n        await store.set({ run: { ...run, justAdded: true } });\n        toast(\"جاري إضافة صف جديد…\");\n        clickAdd();\n        return; // الصفحة ستُعاد تحميلها\n      }\n      const c = courses[idx];\n      toast(`جاري تعبئة: ${c.name}`);\n      try {\n        await fillRow(row, c);\n        courses[idx].status = \"done\"; courses[idx].error = \"\";\n      } catch (e) {\n        courses[idx].status = \"error\"; courses[idx].error = e.message;\n        await store.set({ courses, run: { active: false } });\n        toast(\"⚠️ \" + e.message, \"err\");\n        return render();\n      }\n      const more = courses.some(c2 => c2.status !== \"done\");\n      if (run.mode === \"all\" && more) {\n        await store.set({ courses, run: { active: true, mode: \"all\", justAdded: true } });\n        render();\n        await sleep(700);\n        clickAdd();\n      } else {\n        await store.set({ courses, run: { active: false } });\n        toast(more ? \"✅ تمت تعبئة الدورة. اضغط (تعبئة التالية) للدورة القادمة، أو (حفظ) في الصفحة.\" :\n                     \"✅ تمت تعبئة جميع الدورات. راجعها ثم اضغط (حفظ) في الصفحة.\", \"ok\");\n        render();\n      }\n    } finally { busy = false; }\n  }\n\n  // ---------- الواجهة ----------\n  let host, root, open = false;\n  const FIELDS = [\n    [\"name\", \"اسم النشاط\"], [\"loc\", \"الجهة\"], [\"start\", \"تاريخ البداية\"], [\"end\", \"تاريخ النهاية\"],\n    [\"role\", \"منفذ/مستفيد\"], [\"type\", \"نوع النشاط\"], [\"durType\", \"نوع المدة\"], [\"dur\", \"المدة\"]\n  ];\n\n  function buildUI() {\n    host = document.createElement(\"div\");\n    host.id = \"fc-host\";\n    host.style.cssText = \"position:fixed;z-index:2147483647;bottom:16px;left:16px;\";\n    document.documentElement.appendChild(host);\n    root = host.attachShadow({ mode: \"open\" });\n    root.innerHTML = `\n\u003cstyle>\n*{box-sizing:border-box;font-family:\"Segoe UI\",Tahoma,Arial,sans-serif}\n.fab{background:#0b7a5a;color:#fff;border:0;border-radius:24px;padding:10px 16px;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}\n.panel{direction:rtl;width:440px;max-height:82vh;overflow:auto;background:#fff;border:1px solid #cfd8d4;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px;margin-bottom:8px;font-size:13px;color:#1d2a25}\nh3{margin:0 0 8px;font-size:15px;color:#0b7a5a;display:flex;justify-content:space-between;align-items:center}\n.x{background:none;border:0;font-size:18px;cursor:pointer;color:#666}\n.tabs{display:flex;gap:4px;margin-bottom:8px}\n.tabs button{flex:1;padding:6px;border:1px solid #cfd8d4;background:#f4f7f6;border-radius:6px;cursor:pointer}\n.tabs button.on{background:#0b7a5a;color:#fff;border-color:#0b7a5a}\nlabel{display:block;margin:5px 0 2px;color:#45524d;font-size:12px}\ninput,select,textarea{width:100%;padding:6px;border:1px solid #c5cfcb;border-radius:6px;font-size:13px}\ntextarea{height:110px;direction:rtl}\n.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}\n.btn{padding:7px 10px;border:0;border-radius:6px;cursor:pointer;background:#0b7a5a;color:#fff;font-size:13px}\n.btn.sec{background:#e8eeec;color:#1d2a25}.btn.warn{background:#b3261e}\n.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}\ntable{width:100%;border-collapse:collapse;margin-top:6px;font-size:12px}\ntd,th{border-bottom:1px solid #eee;padding:4px;text-align:right;vertical-align:top}\n.st{font-size:11px;padding:1px 6px;border-radius:8px;white-space:nowrap}\n.done{background:#dff3ea;color:#0b7a5a}.error{background:#fde7e5;color:#b3261e}.wait{background:#eef1f0;color:#555}\n.toast{margin-top:8px;padding:7px;border-radius:6px;background:#eef4f2;font-size:12px}\n.toast.ok{background:#dff3ea}.toast.err{background:#fde7e5;color:#8c1d18}\n.hint{color:#6b7873;font-size:11px;margin-top:4px;line-height:1.6}\n.del{background:none;border:0;color:#b3261e;cursor:pointer}\n\u003c/style>\n\u003cdiv class=\"panel\" id=\"panel\" hidden>\n  \u003ch3>📚 مساعد إدخال الدورات \u003cbutton class=\"x\" id=\"close\">✕\u003c/button>\u003c/h3>\n  \u003cdiv class=\"tabs\">\u003cbutton data-t=\"list\" class=\"on\">الدورات\u003c/button>\u003cbutton data-t=\"add\">إضافة دورة\u003c/button>\u003cbutton data-t=\"paste\">لصق من إكسل\u003c/button>\u003c/div>\n\n  \u003cdiv data-v=\"list\">\n    \u003cdiv id=\"summary\" class=\"hint\">\u003c/div>\n    \u003ctable>\u003cthead>\u003ctr>\u003cth>#\u003c/th>\u003cth>الدورة\u003c/th>\u003cth>التاريخ\u003c/th>\u003cth>الحالة\u003c/th>\u003cth>\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody id=\"tbody\">\u003c/tbody>\u003c/table>\n    \u003cdiv class=\"row\">\n      \u003cbutton class=\"btn\" id=\"runAll\">▶ إدخال الكل تلقائياً\u003c/button>\n      \u003cbutton class=\"btn sec\" id=\"runOne\">تعبئة التالية فقط\u003c/button>\n      \u003cbutton class=\"btn warn\" id=\"stop\">إيقاف\u003c/button>\n    \u003c/div>\n    \u003cdiv class=\"row\">\n      \u003cbutton class=\"btn sec\" id=\"clearDone\">حذف المكتملة\u003c/button>\n      \u003cbutton class=\"btn sec\" id=\"resetErr\">إعادة المحاولة للأخطاء\u003c/button>\n      \u003cbutton class=\"btn sec\" id=\"clearAll\">حذف الكل\u003c/button>\n    \u003c/div>\n    \u003cdiv class=\"hint\">الأداة تعبّئ الصفوف وتضغط (اضافة) فقط. لا تضغط (حفظ) ولا (ارسال للموافقة) — راجع البيانات واضغطها بنفسك.\u003c/div>\n  \u003c/div>\n\n  \u003cdiv data-v=\"add\" hidden>\n    \u003clabel>اسم النشاط *\u003c/label>\u003cinput id=\"f_name\">\n    \u003clabel>الجهة\u003c/label>\u003cselect id=\"f_loc\">\u003c/select>\n    \u003cdiv class=\"grid\">\n      \u003cdiv>\u003clabel>تاريخ البداية (هجري) *\u003c/label>\u003cinput id=\"f_start\" placeholder=\"05/03/1446\">\u003c/div>\n      \u003cdiv>\u003clabel>تاريخ النهاية (هجري)\u003c/label>\u003cinput id=\"f_end\" placeholder=\"07/03/1446\">\u003c/div>\n      \u003cdiv>\u003clabel>منفذ أم مستفيد\u003c/label>\u003cselect id=\"f_role\">\u003c/select>\u003c/div>\n      \u003cdiv>\u003clabel>نوع المدة\u003c/label>\u003cselect id=\"f_durType\">\u003c/select>\u003c/div>\n    \u003c/div>\n    \u003clabel>نوع النشاط\u003c/label>\u003cselect id=\"f_type\">\u003c/select>\n    \u003clabel>المدة (عدد الأيام أو الساعات)\u003c/label>\u003cinput id=\"f_dur\" type=\"number\" min=\"1\">\n    \u003cdiv class=\"row\">\u003cbutton class=\"btn\" id=\"addOne\">+ إضافة للقائمة\u003c/button>\u003c/div>\n  \u003c/div>\n\n  \u003cdiv data-v=\"paste\" hidden>\n    \u003cdiv class=\"hint\">انسخ الصفوف من إكسل والصقها هنا. ترتيب الأعمدة:\u003cbr>\n    \u003cb>اسم النشاط | الجهة | تاريخ البداية | تاريخ النهاية | منفذ/مستفيد | نوع النشاط | نوع المدة | المدة\u003c/b>\u003cbr>\n    يكفي كتابة جزء من الاسم في القوائم (مثل: مباشر، الكتروني، ورش، ساعات). الأعمدة الفارغة تبقى كما هي.\u003c/div>\n    \u003ctextarea id=\"paste\" placeholder=\"مهارات التدريس\tوزارة التعليم\t05/03/1446\t07/03/1446\tمستفيد\tمباشر\tأيام\t3\">\u003c/textarea>\n    \u003cdiv class=\"row\">\u003cbutton class=\"btn\" id=\"import\">استيراد\u003c/button>\n    \u003cbutton class=\"btn sec\" id=\"tpl\">تنزيل قالب إكسل (CSV)\u003c/button>\u003c/div>\n  \u003c/div>\n  \u003cdiv id=\"toast\" class=\"toast\" hidden>\u003c/div>\n\u003c/div>\n\u003cdiv style=\"text-align:left\">\u003cbutton class=\"fab\" id=\"fab\">📚 إدخال الدورات\u003c/button>\u003c/div>`;\n\n    const q = (s) => root.querySelector(s);\n    q(\"#fab\").onclick = () => toggle();\n    q(\"#close\").onclick = () => toggle(false);\n    root.querySelectorAll(\".tabs button\").forEach(b => b.onclick = () => {\n      root.querySelectorAll(\".tabs button\").forEach(x => x.classList.toggle(\"on\", x === b));\n      root.querySelectorAll(\"[data-v]\").forEach(v => v.hidden = v.dataset.v !== b.dataset.t);\n      if (b.dataset.t === \"add\") fillSelects();\n    });\n    q(\"#addOne\").onclick = addFromForm;\n    q(\"#import\").onclick = importPaste;\n    q(\"#tpl\").onclick = downloadTemplate;\n    q(\"#runAll\").onclick = () => start(\"all\");\n    q(\"#runOne\").onclick = () => start(\"one\");\n    q(\"#stop\").onclick = async () => { await store.set({ run: { active: false } }); toast(\"تم الإيقاف.\"); };\n    q(\"#clearDone\").onclick = () => mutate(cs => cs.filter(c => c.status !== \"done\"));\n    q(\"#resetErr\").onclick = () => mutate(cs => cs.map(c => c.status === \"error\" ? { ...c, status: \"wait\", error: \"\" } : c));\n    q(\"#clearAll\").onclick = () => confirm(\"حذف كل الدورات من القائمة؟ (لن يُحذف شيء من نظام فارس)\") && mutate(() => []);\n  }\n\n  function fillSelects() {\n    const set = (sel, field, keepEmpty) => {\n      const el = root.querySelector(sel); if (el.options.length) return;\n      const opts = liveOptions(field);\n      el.innerHTML = (keepEmpty ? '\u003coption value=\"\">—\u003c/option>' : \"\") + opts.map(o => `\u003coption>${o}\u003c/option>`).join(\"\");\n    };\n    set(\"#f_loc\", \"Location\"); set(\"#f_type\", \"TrainingType\");\n    set(\"#f_role\", \"TrainerType\", true); set(\"#f_durType\", \"DurationType\", true);\n    const loc = root.querySelector(\"#f_loc\"); const j = matchOption([...loc.options], \"إدارة التعليم بمحافظة جدة\");\n    if (j >= 0 && loc.selectedIndex === 0 && !loc.dataset.touched) { loc.selectedIndex = j; loc.dataset.touched = 1; }\n  }\n\n  function toggle(force) {\n    open = force === undefined ? !open : force;\n    root.querySelector(\"#panel\").hidden = !open;\n    if (open) render();\n  }\n\n  function toast(msg, kind = \"\") {\n    if (!root) return;\n    const t = root.querySelector(\"#toast\");\n    t.hidden = false; t.className = \"toast \" + kind; t.textContent = msg;\n  }\n\n  async function mutate(fn) {\n    const { courses } = await store.get();\n    await store.set({ courses: fn(courses) });\n    render();\n  }\n\n  async function addFromForm() {\n    const v = (id) => root.querySelector(\"#f_\" + id).value.trim();\n    const c = { name: v(\"name\"), loc: v(\"loc\"), start: v(\"start\"), end: v(\"end\"), role: v(\"role\"), type: v(\"type\"), durType: v(\"durType\"), dur: v(\"dur\"), status: \"wait\" };\n    if (!c.name || !c.start) return toast(\"اكتب اسم النشاط وتاريخ البداية على الأقل.\", \"err\");\n    await mutate(cs => [...cs, c]);\n    [\"name\", \"start\", \"end\", \"dur\"].forEach(id => root.querySelector(\"#f_\" + id).value = \"\");\n    toast(\"أُضيفت الدورة للقائمة ✔\", \"ok\");\n  }\n\n  async function importPaste() {\n    const txt = root.querySelector(\"#paste\").value;\n    const lines = txt.split(/\\r?\\n/).map(l => l.trim()).filter(Boolean);\n    const out = [];\n    for (const l of lines) {\n      const cells = (l.includes(\"\\t\") ? l.split(\"\\t\") : l.split(/[,؛;]/)).map(s => s.trim().replace(/^\"|\"$/g, \"\"));\n      if (/اسم/.test(cells[0]) && /تاريخ/.test(l)) continue; // سطر العناوين\n      const [name, loc, start, end, role, type, durType, dur] = cells;\n      if (!name || !start) continue;\n      out.push({ name, loc, start, end, role, type, durType, dur, status: \"wait\" });\n    }\n    if (!out.length) return toast(\"لم أتعرف على أي صف. تأكد من الترتيب ووجود الاسم وتاريخ البداية.\", \"err\");\n    await mutate(cs => [...cs, ...out]);\n    root.querySelector(\"#paste\").value = \"\";\n    root.querySelectorAll(\".tabs button\")[0].click();\n    toast(`تم استيراد ${out.length} دورة ✔`, \"ok\");\n  }\n\n  function downloadTemplate() {\n    const head = FIELDS.map(f => f[1]).join(\",\");\n    const ex = \"مهارات التدريس الفعال,وزارة التعليم,05/03/1446,07/03/1446,مستفيد,التدريب - التدريب المباشر,أيام,3\";\n    const blob = new Blob([\"﻿\" + head + \"\\n\" + ex + \"\\n\"], { type: \"text/csv;charset=utf-8\" });\n    const a = document.createElement(\"a\");\n    a.href = URL.createObjectURL(blob); a.download = \"قالب_الدورات.csv\"; a.click();\n  }\n\n  async function start(mode) {\n    if (!isTrainingPage()) return toast(\"افتح صفحة (التطوير المهني للمعلمين) في فارس أولاً.\", \"err\");\n    const { courses } = await store.get();\n    if (!courses.some(c => c.status !== \"done\")) return toast(\"لا توجد دورات بانتظار الإدخال.\", \"err\");\n    await store.set({ run: { active: true, mode, justAdded: false } });\n    process();\n  }\n\n  async function render() {\n    if (!root || !open) return;\n    const { courses, run } = await store.get();\n    const tb = root.querySelector(\"#tbody\");\n    const esc = (s) => String(s || \"\").replace(/[&\u003c>\"]/g, ch => ({ \"&\": \"&amp;\", \"\u003c\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\" }[ch]));\n    tb.innerHTML = courses.map((c, i) => `\u003ctr>\n      \u003ctd>${i + 1}\u003c/td>\n      \u003ctd>${esc(c.name)}\u003cdiv class=\"hint\">${esc(c.type)} ${c.dur ? \"· \" + esc(c.dur) + \" \" + esc(c.durType) : \"\"}\u003c/div>${c.error ? `\u003cdiv class=\"hint\" style=\"color:#b3261e\">${esc(c.error)}\u003c/div>` : \"\"}\u003c/td>\n      \u003ctd>${esc(normDate(c.start))}\u003c/td>\n      \u003ctd>\u003cspan class=\"st ${c.status}\">${c.status === \"done\" ? \"تم\" : c.status === \"error\" ? \"خطأ\" : \"بانتظار\"}\u003c/span>\u003c/td>\n      \u003ctd>\u003cbutton class=\"del\" data-i=\"${i}\" title=\"حذف من القائمة\">🗑\u003c/button>\u003c/td>\u003c/tr>`).join(\"\") ||\n      `\u003ctr>\u003ctd colspan=\"5\" class=\"hint\">القائمة فارغة — أضف دورات من تبويب (إضافة دورة) أو (لصق من إكسل).\u003c/td>\u003c/tr>`;\n    tb.querySelectorAll(\".del\").forEach(b => b.onclick = () => mutate(cs => cs.filter((_, j) => j !== +b.dataset.i)));\n    const done = courses.filter(c => c.status === \"done\").length;\n    root.querySelector(\"#summary\").textContent = `${courses.length} دورة · تم ${done} · متبقٍ ${courses.length - done}` + (run.active ? \" · ⏳ جاري التشغيل…\" : \"\");\n  }\n\n  chrome.storage.onChanged.addListener(() => render());\n  chrome.runtime.onMessage.addListener((m) => { if (m.type === \"FC_TOGGLE\") toggle(m.forceOpen ? true : undefined); });\n\n  // ---------- البدء ----------\n  if (window.top !== window) return;\n  if (!isTrainingPage()) { buildUI(); host.hidden = true; chrome.runtime.onMessage.addListener(() => { host.hidden = false; }); return; }\n  buildUI();\n  store.get().then(({ run }) => {\n    if (run.active) { toggle(true); setTimeout(process, 800); }\n  });\n})();\n","اقرأني.txt":"مساعد إدخال الدورات - نظام فارس\n================================\n\nالتثبيت (مرة واحدة):\n1) فك ضغط الملف في مجلد ثابت (مثل: المستندات\\fares-courses) ولا تحذفه بعد التثبيت.\n2) افتح كروم واكتب في شريط العنوان:  chrome://extensions\n3) فعّل \"وضع المطوّر\" (Developer mode) أعلى يمين الصفحة.\n4) اضغط \"تحميل إضافة غير مضغوطة\" (Load unpacked) واختر مجلد fares-courses.\n5) (اختياري) ثبّت أيقونة الإضافة من زر قطعة البازل بجانب شريط العنوان.\n\nالاستخدام:\n1) ادخل فارس ← التطوير المهني للمعلمين. سيظهر زر أخضر \"📚 إدخال الدورات\" أسفل يسار الصفحة.\n2) أضف الدورات بإحدى طريقتين:\n   - تبويب \"إضافة دورة\": املأ النموذج واضغط \"إضافة للقائمة\".\n   - تبويب \"لصق من إكسل\": انسخ الصفوف من إكسل والصقها. ترتيب الأعمدة:\n     اسم النشاط | الجهة | تاريخ البداية | تاريخ النهاية | منفذ/مستفيد | نوع النشاط | نوع المدة | المدة\n     (يوجد زر لتنزيل قالب إكسل جاهز)\n3) اضغط \"إدخال الكل تلقائياً\": تضغط الأداة \"اضافة\" وتعبّئ كل صف وتنتظر تحديث الصفحة، ثم تنتقل للدورة التالية.\n   أو \"تعبئة التالية فقط\" لإدخال دورة واحدة كل مرة.\n4) بعد الانتهاء راجع البيانات واضغط \"حفظ\" بنفسك.\n\nملاحظات:\n- التواريخ بالهجري. تقبل الأداة 5/3/1446 أو 1446/3/5 وتحوّلها إلى 05/03/1446.\n- يكفي جزء من الاسم في القوائم: جدة، مباشر، الكتروني، ورش، مؤتمر، أيام، ساعات، منفذ، مستفيد.\n- الأداة لا تضغط \"حفظ\" ولا \"ارسال للموافقة\" أبداً.\n- البيانات محفوظة في متصفحك فقط ولا تُرسل لأي جهة.\n- إن ظهر خطأ في دورة تظهر بالأحمر مع السبب؛ صحّحها أو اضغط \"إعادة المحاولة للأخطاء\".\n"}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+
+/* ---------- روابط التواصل (ضع الرابط هنا) ---------- */
+const LINKS = { wa: "https://wa.me/966509230447", tg: "https://t.me/falkalil85" };
+for (const [id, url] of Object.entries(LINKS)) {
+  const a = $(id);
+  if (url.startsWith("https://")) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  else a.setAttribute("aria-disabled", "true");
+}
+
+/* ---------- محتوى ثابت ---------- */
+const COLS = [
+  ["اسم النشاط", "مطلوب، كما تريده أن يظهر"],
+  ["الجهة", "مثل: وزارة التعليم، جدة، أخرى"],
+  ["تاريخ البداية", "هجري: 5/3/1446 أو 1446/3/5"],
+  ["تاريخ النهاية", "إن تُرك يُستخدم تاريخ البداية"],
+  ["منفذ/مستفيد", "مستفيد أو منفذ"],
+  ["نوع النشاط", "مباشر، الكتروني، ورش، مؤتمر، ندوة…"],
+  ["نوع المدة", "أيام أو ساعات"],
+  ["المدة", "رقم فقط"]
+];
+$("cols").innerHTML = COLS.map((c, i) => `<div class="col"><b><i>${i + 1}</i>${c[0]}</b><span>${c[1]}</span></div>`).join("");
+
+const FAQ = [
+  ["مكتوب في صفحة الإضافات: مشغّل الخدمات غير نشط", "طبيعي وليس خطأ. كروم يوقفه حين لا يُستخدم ليوفّر الذاكرة، والأداة نفسها تعمل داخل صفحة فارس."],
+  ["لا يظهر الزر الأخضر في فارس", "حدّث الصفحة (F5) بعد التثبيت، وتأكد أنك في صفحة التطوير المهني للمعلمين. إن استمر، افتح chrome://extensions وانظر هل في بطاقة الإضافة زر أحمر (أخطاء)."],
+  ["ظهرت دورة باللون الأحمر", "يظهر بجانبها السبب، غالباً قيمة غير موجودة في قائمة فارس. صحّحها أو احذفها ثم اضغط (إعادة المحاولة للأخطاء)."],
+  ["هل تحفظ الأداة أو ترسل للموافقة؟", "لا. تضغط (اضافة) وتعبّئ الحقول فقط. الحفظ والإرسال قرارك بعد المراجعة."],
+  ["أين تُحفظ قائمة دوراتي؟", "في متصفحك على جهازك فقط، ولا تُرسل لأي خادم. يمكنك حذفها من زر (حذف الكل)."],
+  ["توقفت الأداة بعد (اضافة)", "إذا لم يظهر الصف الجديد في الصفحة الحالية من الجدول، تتوقف بأمان. اضغط اضافة يدوياً ثم (تعبئة التالية فقط)."]
+];
+$("faqs").innerHTML = FAQ.map(f => `<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join("");
+
+/* ---------- التحميل ---------- */
+let dlApi;
+const inClaude = !!window.claude?.use;
+if (inClaude) window.claude.use("downloads").then(d => { dlApi = d; }).catch(() => {});
+
+async function saveFile(filename, blob, msgEl) {
+  msgEl.className = "msg"; msgEl.textContent = "";
+  try {
+    if (inClaude) {
+      if (!dlApi) dlApi = await Promise.race([window.claude.use("downloads"), new Promise(r => setTimeout(() => r(null), 4000))]);
+      if (!dlApi) throw new Error("التحميل غير متاح في هذا العرض. افتح الصفحة من رابطها بعد تسجيل الدخول.");
+      await dlApi.save({ filename, data: blob });
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+    msgEl.className = "msg ok"; msgEl.textContent = "تم تجهيز الملف ✔ تابع خطوات التثبيت بالأسفل.";
+  } catch (e) {
+    msgEl.className = "msg err"; msgEl.textContent = e?.message && /[؀-ۿ]/.test(e.message) ? e.message : "لم يكتمل التحميل، حاول مرة أخرى.";
+  }
+}
+
+$("dl").addEventListener("click", async () => {
+  const msg = $("dlmsg");
+  if (!window.JSZip) { msg.className = "msg err"; msg.textContent = "لم تكتمل تهيئة الصفحة، حدّثها وحاول مجدداً."; return; }
+  const files = JSON.parse($("files").textContent);
+  const zip = new JSZip();
+  const dir = zip.folder("fares-courses");
+  for (const [name, text] of Object.entries(files)) dir.file(name, text);
+  const blob = await zip.generateAsync({ type: "blob", mimeType: "application/zip" });
+  saveFile("fares-courses.zip", blob, msg);
+});
+
+$("tpl").addEventListener("click", () => {
+  const head = COLS.map(c => c[0]).join(",");
+  const ex = "مهارات التدريس الفعال,وزارة التعليم,05/03/1446,07/03/1446,مستفيد,التدريب - التدريب المباشر,أيام,3";
+  saveFile("قالب_الدورات.csv", new Blob(["﻿" + head + "\n" + ex + "\n"], { type: "text/csv" }), $("tplmsg"));
+});
+
+/* ---------- العرض المتحرك ---------- */
+const OLD = [["تطوير مناهج العلوم", "وزارة التعليم", "22/11/1431", "25/11/1431", "مستفيد", "التدريب المباشر", "أيام", "3"]];
+const NEW = [
+  ["مهارات التدريس الفعال", "إدارة التعليم بمحافظة جدة", "05/03/1446", "07/03/1446", "مستفيد", "التدريب المباشر", "أيام", "3"],
+  ["التعلم الرقمي", "وزارة التعليم", "10/04/1446", "10/04/1446", "منفذ", "التدريب الإلكتروني", "ساعات", "12"],
+  ["ورشة التقويم البنائي", "أخرى", "01/05/1446", "02/05/1446", "مستفيد", "ورش العمل", "أيام", "2"]
+];
+const PASTE = "مهارات التدريس الفعال	جدة	5/3/1446	7/3/1446	مستفيد	مباشر	أيام	3\nالتعلم الرقمي	وزارة التعليم	1446/4/10	…	منفذ	الكتروني	ساعات	12\nورشة التقويم البنائي	أخرى	1/5/1446	…	مستفيد	ورش	أيام	2";
+
+const S = (o) => Object.assign({ pan: false, tab: "L", paste: "", list: 0, done: 0, rows: 0, fill: 0, hl: "", toast: "" }, o);
+const STEPS = [
+  { c: "افتح صفحة التطوير المهني للمعلمين في فارس، يظهر زر (إدخال الدورات) أسفل الصفحة.", s: S({ hl: "fab" }) },
+  { c: "اضغط الزر وافتح تبويب (لصق من إكسل)، ثم الصق صفوف دوراتك.", s: S({ pan: true, tab: "P", paste: PASTE }) },
+  { c: "بعد (استيراد) تظهر الدورات في القائمة بانتظار الإدخال.", s: S({ pan: true, list: 3 }) },
+  { c: "اضغط (إدخال الكل تلقائياً).", s: S({ pan: true, list: 3, hl: "run" }) },
+  { c: "تضغط الأداة (اضافة) وتعبّئ الدورة الأولى…", s: S({ pan: true, list: 3, rows: 1, fill: 1, hl: "add" }) },
+  { c: "…ثم الثانية: تختار (منفذ) و(ساعات) وتنتظر تحديث الصفحة قبل باقي الحقول…", s: S({ pan: true, list: 3, done: 1, rows: 2, fill: 2, hl: "add" }) },
+  { c: "…ثم الثالثة، بدون أي تدخل منك.", s: S({ pan: true, list: 3, done: 2, rows: 3, fill: 3, hl: "add" }) },
+  { c: "انتهت الأداة. راجع الصفوف ثم اضغط (حفظ) بنفسك.", s: S({ pan: true, list: 3, done: 3, rows: 3, fill: 3, hl: "save", toast: "✅ تمت تعبئة جميع الدورات. راجعها ثم اضغط (حفظ)." }) }
+];
+const esc = (t) => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+function draw(i) {
+  const st = STEPS[i].s;
+  $("dCap").textContent = STEPS[i].c;
+  $("dFab").classList.toggle("hl", st.hl === "fab");
+  $("dAdd").classList.toggle("hl", st.hl === "add");
+  $("dSave").classList.toggle("hl", st.hl === "save");
+  $("dPan").classList.toggle("on", st.pan);
+  $("tL").classList.toggle("on", st.tab === "L");
+  $("tP").classList.toggle("on", st.tab === "P");
+  $("dPaste").style.display = st.tab === "P" ? "block" : "none";
+  $("dPaste").textContent = st.paste;
+  $("dList").style.display = st.list ? "block" : "none";
+  $("dBtns").style.display = st.list ? "flex" : "none";
+  $("dRun").classList.toggle("hl", st.hl === "run");
+  $("dList").innerHTML = NEW.slice(0, st.list).map((r, k) => `<div><span>${esc(r[0])}</span><span class="st ${k < st.done ? "done" : ""}">${k < st.done ? "تم" : "بانتظار"}</span></div>`).join("");
+  $("dToast").classList.toggle("on", !!st.toast);
+  $("dToast").textContent = st.toast;
+  const rows = OLD.map(r => `<tr>${r.map(v => `<td class="locked">${esc(v)}</td>`).join("")}</tr>`)
+    .concat(NEW.slice(0, st.rows).map((r, k) => `<tr class="${st.done <= k || st.toast ? "new" : ""}">${r.map(v => `<td class="${k < st.fill ? "f" : ""}">${k < st.fill ? esc(v) : ""}</td>`).join("")}</tr>`));
+  $("dRows").innerHTML = rows.join("");
+  [...$("dDots").children].forEach((d, k) => d.classList.toggle("on", k <= i));
+}
+
+$("dDots").innerHTML = STEPS.map((_, k) => `<button aria-label="الخطوة ${k + 1}"></button>`).join("");
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 5v14L6 12z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur = 0, playing = !reduce, timer;
+
+function go(i) { cur = (i + STEPS.length) % STEPS.length; draw(cur); schedule(); }
+function schedule() {
+  clearTimeout(timer);
+  $("dPlay").innerHTML = playing ? PAUSE : PLAY;
+  if (playing) timer = setTimeout(() => go(cur + 1), cur === STEPS.length - 1 ? 4200 : 2800);
+}
+$("dPlay").addEventListener("click", () => { playing = !playing; schedule(); });
+$("dNext").addEventListener("click", () => { playing = false; go(cur + 1); });
+$("dPrev").addEventListener("click", () => { playing = false; go(cur - 1); });
+[...$("dDots").children].forEach((d, k) => d.addEventListener("click", () => { playing = false; go(k); }));
+$("demo").addEventListener("keydown", e => { if (e.key === "ArrowLeft") $("dNext").click(); if (e.key === "ArrowRight") $("dPrev").click(); });
+go(reduce ? STEPS.length - 1 : 0);
+}
+</script>
+</body>
+</html>
